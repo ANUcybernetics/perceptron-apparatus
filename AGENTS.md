@@ -16,7 +16,7 @@ NPM package providing a digital twin of the physical apparatus. Generates SVGs
 in the browser, provides an animation API for the log ring and sliders, and
 includes interactive widgets (MNIST input grid, animal trait selector,
 next-letter context picker, computation animator). Uses pnpm, tsdown, vitest,
-oxlint, and tsgo. See `js/src/index.ts` for the public API
+oxlint, and TypeScript 7 (`tsc`). See `js/src/index.ts` for the public API
 (`PerceptronApparatus` class).
 
 ### Shared resources
