@@ -9,16 +9,13 @@ importers:
   .:
     dependencies:
       astro-theme-anu:
-        specifier: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.10.0&path:/packages/astro-theme-anu
-        version: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#a382ecf31eb276c786b2dd6dbca3a81430841a21&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1))
+        specifier: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.11.0&path:/packages/astro-theme-anu
+        version: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#77f25102134a73b3b89b0e6e17040b7f29abfffe&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1))
       astromotion:
-        specifier: github:ANUcybernetics/astromotion#v0.37.2
-        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/3fd5782c32d55d9655570b492defa394bf07105d(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
+        specifier: github:ANUcybernetics/astromotion#v0.40.0
+        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
 
 packages:
-
-  '@acemir/cssom@0.9.32':
-    resolution: {integrity: sha512-OijrAUu7rrJhSIoHNg6LMPS5e344nwUHA+1EFYYjrh64D+GmytUsfBQjci45TjT+rd5Spsp8B5xsZDT+TgyXXQ==}
 
   '@astrojs/compiler-binding-android-arm64@0.5.3':
     resolution: {integrity: sha512-ThyoCqtrdp6UwmMvScluDll4vvj4kXwUPKHYozLbXJKPH5zrJ8sr5xQJVOk0YvgBrCvGBA/lPVVLyEp1aLuBYg==}
@@ -620,12 +617,12 @@ packages:
   array-iterate@2.0.1:
     resolution: {integrity: sha512-I1jXZMjAgCMmxT4qxXfPXa6SthSoE8h6gkSI9BGGNv8mP8G/v0blc+qFnZu6K42vTOiuME596QaLO0TP3Lk0xg==}
 
-  astro-theme-anu@git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#a382ecf31eb276c786b2dd6dbca3a81430841a21&path:/packages/astro-theme-anu:
-    resolution: {commit: a382ecf31eb276c786b2dd6dbca3a81430841a21, path: /packages/astro-theme-anu, repo: https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git, type: git}
-    version: 0.10.0
+  astro-theme-anu@git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#77f25102134a73b3b89b0e6e17040b7f29abfffe&path:/packages/astro-theme-anu:
+    resolution: {commit: 77f25102134a73b3b89b0e6e17040b7f29abfffe, path: /packages/astro-theme-anu, repo: https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git, type: git}
+    version: 0.11.0
     engines: {node: '>=24'}
     peerDependencies:
-      astro: ^7.3.1
+      astro: ^7.0.0
 
   astro@7.4.12:
     resolution: {integrity: sha512-DKX+Ds0rqV49HrLwEB9JFrCyfvQeC16FCe1HrPK8S3osiJH/e2vQ22CHIDOpI48UaeiPbxPT26peXgGTy6w0ig==}
@@ -637,14 +634,14 @@ packages:
       '@astrojs/markdown-remark':
         optional: true
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/3fd5782c32d55d9655570b492defa394bf07105d:
-    resolution: {gitHosted: true, integrity: sha512-Cvu4bGbJs8bCg492LvwVa6LHP/JC/uLU/i/28g2nqBj77JOwjkPtsECFzEdQbh/zDgucg+7wDF3QEl/+cZ+VRA==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/3fd5782c32d55d9655570b492defa394bf07105d}
-    version: 0.37.2
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837:
+    resolution: {gitHosted: true, integrity: sha512-DuH6TkRs/EX4GEDdZdyAxrrbmlU/oBj/73rOXsPjDcRzXb16zXvEUt6NDr1VxVL9z/5jZvMf1GSh7fbWONyZ3A==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837}
+    version: 0.40.0
     engines: {node: '>=24', pnpm: '>=11'}
     hasBin: true
     peerDependencies:
       '@astrojs/mdx': ^7.0.0 || ^8.0.0
-      astro: ^7.0.0
+      astro: ^7.4.0
       puppeteer-core: '>=25'
     peerDependenciesMeta:
       puppeteer-core:
@@ -738,6 +735,10 @@ packages:
   csso@5.0.5:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
+
+  cssomnom@0.1.12:
+    resolution: {integrity: sha512-nlsLjRxRN2RPomw3r+e+oD3KQBbEbKK0+oBUATbodf5N38FlOMg/5nqV0CdClNvpVsjFLikD63H6dgKTgeuuUg==}
+    engines: {node: '>=20.0.0'}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -1010,8 +1011,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  linkedom@0.18.14:
-    resolution: {integrity: sha512-BRUnkOm4YR5vo+qI3j0EbungB0vZPSCue5AdnTQRaxAGSbsOZiBFRO0rh4zlo8qXUhli8pxvnpEXDklMnlq2Rg==}
+  linkedom@0.18.15:
+    resolution: {integrity: sha512-o0w7eD/SvoCao+pUi6dzocCLuMR11g4Tv/et0W2OUzwWmUcewntSzyl+Ua/K+0yKym0Y/Mav3nFAaI5Av5jvZg==}
     engines: {node: '>=16'}
     peerDependencies:
       canvas: '>= 2'
@@ -1629,8 +1630,6 @@ packages:
 
 snapshots:
 
-  '@acemir/cssom@0.9.32': {}
-
   '@astrojs/compiler-binding-android-arm64@0.5.3':
     optional: true
 
@@ -2134,7 +2133,7 @@ snapshots:
 
   array-iterate@2.0.1: {}
 
-  astro-theme-anu@git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#a382ecf31eb276c786b2dd6dbca3a81430841a21&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1)):
+  astro-theme-anu@git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#77f25102134a73b3b89b0e6e17040b7f29abfffe&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1)):
     dependencies:
       astro: 7.4.12(yaml@2.9.1)
 
@@ -2227,12 +2226,13 @@ snapshots:
       - uploadthing
       - yaml
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/3fd5782c32d55d9655570b492defa394bf07105d(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
     dependencies:
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1))
       '@qrgrid/core': 0.2.4
+      '@types/mdast': 4.0.4
       astro: 7.4.12(yaml@2.9.1)
-      linkedom: 0.18.14
+      linkedom: 0.18.15
       perfect-freehand: 1.2.3
       remark-frontmatter: 5.0.0
       remark-gfm: 4.0.1
@@ -2320,6 +2320,8 @@ snapshots:
   csso@5.0.5:
     dependencies:
       css-tree: 2.2.1
+
+  cssomnom@0.1.12: {}
 
   debug@4.4.3:
     dependencies:
@@ -2554,10 +2556,10 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  linkedom@0.18.14:
+  linkedom@0.18.15:
     dependencies:
-      '@acemir/cssom': 0.9.32
       css-select: 7.0.0
+      cssomnom: 0.1.12
       html-escaper: 3.0.3
       htmlparser2: 10.1.0
       uhyphen: 0.2.0
