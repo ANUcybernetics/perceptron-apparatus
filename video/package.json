@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "astromotion": "github:ANUcybernetics/astromotion#v0.40.0",
+    "astromotion": "github:ANUcybernetics/astromotion#v0.41.0",
     "astro-theme-anu": "git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.11.0&path:/packages/astro-theme-anu"
   }
 }

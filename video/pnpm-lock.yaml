@@ -12,8 +12,8 @@ importers:
         specifier: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.11.0&path:/packages/astro-theme-anu
         version: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#77f25102134a73b3b89b0e6e17040b7f29abfffe&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1))
       astromotion:
-        specifier: github:ANUcybernetics/astromotion#v0.40.0
-        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
+        specifier: github:ANUcybernetics/astromotion#v0.41.0
+        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
 
 packages:
 
@@ -634,9 +634,9 @@ packages:
       '@astrojs/markdown-remark':
         optional: true
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837:
-    resolution: {gitHosted: true, integrity: sha512-DuH6TkRs/EX4GEDdZdyAxrrbmlU/oBj/73rOXsPjDcRzXb16zXvEUt6NDr1VxVL9z/5jZvMf1GSh7fbWONyZ3A==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837}
-    version: 0.40.0
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871:
+    resolution: {gitHosted: true, integrity: sha512-S5D8lvR79NGznsHViViBe6jynXr1s4zknY/wh/kMOefqyX20L/s9LNUWpqtVeWe4PKKR7bxzrwrXyhqzwNU/FA==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871}
+    version: 0.41.0
     engines: {node: '>=24', pnpm: '>=11'}
     hasBin: true
     peerDependencies:
@@ -2226,7 +2226,7 @@ snapshots:
       - uploadthing
       - yaml
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
     dependencies:
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1))
       '@qrgrid/core': 0.2.4
