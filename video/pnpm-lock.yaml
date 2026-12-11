@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  css-what: ^8.1.0
+
 importers:
 
   .:
@@ -12,8 +15,8 @@ importers:
         specifier: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.11.0&path:/packages/astro-theme-anu
         version: git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#77f25102134a73b3b89b0e6e17040b7f29abfffe&path:/packages/astro-theme-anu(astro@7.4.12(yaml@2.9.1))
       astromotion:
-        specifier: github:ANUcybernetics/astromotion#v0.41.0
-        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
+        specifier: github:ANUcybernetics/astromotion#v0.41.1
+        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/531e74edbc64879bd917513eaa5952152fbb7d76(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1))
 
 packages:
 
@@ -634,9 +637,9 @@ packages:
       '@astrojs/markdown-remark':
         optional: true
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871:
-    resolution: {gitHosted: true, integrity: sha512-S5D8lvR79NGznsHViViBe6jynXr1s4zknY/wh/kMOefqyX20L/s9LNUWpqtVeWe4PKKR7bxzrwrXyhqzwNU/FA==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871}
-    version: 0.41.0
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/531e74edbc64879bd917513eaa5952152fbb7d76:
+    resolution: {gitHosted: true, integrity: sha512-lSErSa6AA3962whgbkp+NHwteRIHJ0z5IwQAQu0nGFdNmbvG9XOvC80cvYpRr5X7vMuf7IMv8Gem5KqyyxHt0w==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/531e74edbc64879bd917513eaa5952152fbb7d76}
+    version: 0.41.1
     engines: {node: '>=24', pnpm: '>=11'}
     hasBin: true
     peerDependencies:
@@ -724,12 +727,8 @@ packages:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
-  css-what@7.0.0:
-    resolution: {integrity: sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ==}
-    engines: {node: '>= 6'}
-
-  css-what@8.0.0:
-    resolution: {integrity: sha512-DH0Bqq3DNp5tdOReuNyAA+Ev4Y2GS5FMbZpeTLP6C4CDi0h5nL0BmUPChXw3o/qbHLDWHl49sbNqQVY7bMSDdw==}
+  css-what@8.1.0:
+    resolution: {integrity: sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==}
     engines: {node: '>=20.19.0'}
 
   csso@5.0.5:
@@ -2226,7 +2225,7 @@ snapshots:
       - uploadthing
       - yaml
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/531e74edbc64879bd917513eaa5952152fbb7d76(@astrojs/mdx@8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1)))(astro@7.4.12(yaml@2.9.1)):
     dependencies:
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.12(yaml@2.9.1))
       '@qrgrid/core': 0.2.4
@@ -2290,7 +2289,7 @@ snapshots:
   css-select@6.0.0:
     dependencies:
       boolbase: 1.0.0
-      css-what: 7.0.0
+      css-what: 8.1.0
       domhandler: 5.0.3
       domutils: 3.2.2
       nth-check: 2.1.1
@@ -2298,7 +2297,7 @@ snapshots:
   css-select@7.0.0:
     dependencies:
       boolbase: 2.0.0
-      css-what: 8.0.0
+      css-what: 8.1.0
       domhandler: 6.0.1
       domutils: 4.0.2
       nth-check: 3.0.1
@@ -2313,9 +2312,7 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.2
 
-  css-what@7.0.0: {}
-
-  css-what@8.0.0: {}
+  css-what@8.1.0: {}
 
   csso@5.0.5:
     dependencies:
@@ -3332,7 +3329,7 @@ snapshots:
       commander: 11.1.0
       css-select: 6.0.0
       css-tree: 3.2.1
-      css-what: 7.0.0
+      css-what: 8.1.0
       csso: 5.0.5
       picocolors: 1.1.1
       sax: 1.6.1
