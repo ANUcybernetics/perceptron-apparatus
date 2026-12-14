@@ -43,12 +43,10 @@ defmodule PerceptronApparatus.Utils do
 
     drange(start, stop, step)
     |> Enum.map(fn val ->
-      cond do
-        val |> D.rem(major_step) |> D.equal?(0) ->
-          {val |> D.normalize() |> D.to_string(:normal), val}
-
-        true ->
-          {nil, val}
+      if val |> D.rem(major_step) |> D.equal?(0) do
+        {val |> D.normalize() |> D.to_string(:normal), val}
+      else
+        {nil, val}
       end
     end)
   end

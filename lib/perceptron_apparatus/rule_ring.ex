@@ -141,12 +141,10 @@ defmodule PerceptronApparatus.RuleRing do
     |> Enum.map(fn {val, theta} ->
       outer_label = val |> D.normalize() |> D.to_string(:normal)
 
-      cond do
-        D.integer?(val) ->
-          {outer_label, theta, val |> D.max(0) |> D.normalize() |> D.to_string(:normal)}
-
-        true ->
-          {nil, theta, nil}
+      if D.integer?(val) do
+        {outer_label, theta, val |> D.max(0) |> D.normalize() |> D.to_string(:normal)}
+      else
+        {nil, theta, nil}
       end
     end)
   end
