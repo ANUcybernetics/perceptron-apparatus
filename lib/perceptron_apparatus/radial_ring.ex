@@ -81,8 +81,7 @@ defmodule PerceptronApparatus.RadialRing do
 
     sliders =
       1..sliders_per_group
-      |> Enum.with_index()
-      |> Enum.map(fn {i, slider_index} ->
+      |> Enum.with_index(fn i, slider_index ->
         render_slider(
           radius,
           width,
@@ -124,7 +123,7 @@ defmodule PerceptronApparatus.RadialRing do
 
         arc_components =
           0..(groups - 1)
-          |> Enum.map(fn i ->
+          |> Enum.map_join(" ", fn i ->
             x1 = r * :math.sin(deg2rad(i * theta_sweep + az_padding))
             y1 = r * :math.cos(deg2rad(i * theta_sweep + az_padding))
             x2 = r * :math.sin(deg2rad((i + 1) * theta_sweep - az_padding))
@@ -132,7 +131,6 @@ defmodule PerceptronApparatus.RadialRing do
 
             "M #{x1} #{y1} A #{r} #{r} 0 0 0 #{x2} #{y2}"
           end)
-          |> Enum.join(" ")
 
         path_class = if label, do: "top etch heavy", else: "top etch"
 

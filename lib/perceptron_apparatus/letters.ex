@@ -104,7 +104,7 @@ defmodule PerceptronApparatus.Letters do
     :ssl.start()
 
     @books
-    |> Enum.map(fn {filename, url} ->
+    |> Enum.map_join(" ", fn {filename, url} ->
       path = Path.join(System.tmp_dir!(), "perceptron-apparatus-#{filename}")
 
       unless File.exists?(path) do
@@ -118,7 +118,6 @@ defmodule PerceptronApparatus.Letters do
 
       File.read!(path)
     end)
-    |> Enum.join(" ")
     |> corpus()
   end
 
