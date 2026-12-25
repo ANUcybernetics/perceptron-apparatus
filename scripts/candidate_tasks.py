@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "numpy"]
+# dependencies = ["httpx2", "numpy"]
 # ///
 """Check which demonstration tasks fit the apparatus, and under which training
 recipe.

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "numpy"]
+# dependencies = ["httpx2", "numpy"]
 # ///
 """Regenerate js/src/widgets/sample-digits.ts: one handwritten digit per class
 for the twin's demos, chosen to suit the exported MNIST weights.

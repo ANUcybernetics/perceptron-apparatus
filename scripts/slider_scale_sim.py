@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx", "numpy"]
+# dependencies = ["httpx2", "numpy"]
 # ///
 """Check the exported weights against the apparatus: do the sliders stay in
 range, and how well does accuracy survive the error in setting a weight slider?

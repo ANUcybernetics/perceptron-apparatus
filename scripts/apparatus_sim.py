@@ -7,7 +7,7 @@ Not a script; imported by slider_scale_sim.py and candidate_tasks.py.
 import gzip
 from pathlib import Path
 
-import httpx
+import httpx2
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ rng = np.random.default_rng(0)
 
 
 def fetch(url: str) -> bytes:
-    response = httpx.get(url, follow_redirects=True, timeout=60)
+    response = httpx2.get(url, follow_redirects=True, timeout=60)
     response.raise_for_status()
     return response.content
 
