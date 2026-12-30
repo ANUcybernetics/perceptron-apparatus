@@ -8,7 +8,7 @@ learning". This monorepo has two peer components:
 
 Ash-based CLI application for fabrication file generation (SVG for laser-cutting
 and CNC-routing), ML training (Nx/EXLA; MNIST, zoo and letters tasks), and
-weight export. Run via Mix tasks---see README.md for usage.
+weight export. Run via Mix tasks---see README.md and `docs/making.md` for usage.
 
 ### TypeScript (`js/`)
 
@@ -32,8 +32,8 @@ oxlint, and TypeScript 7 (`tsc`). See `js/src/index.ts` for the public API
 - `mise.toml`: unified task runner for both components (`mise run test`,
   `mise run build`)
 
-README.md explains the design (weight scale, training recipe, tasks) and holds
-the measured results; `CHANGELOG.md` records design changes.
+`docs/design.md` (weight scale, training recipe) and `docs/tasks.md` explain the
+design and hold the measured results; `CHANGELOG.md` records design changes.
 
 ## Key modules and structure
 
