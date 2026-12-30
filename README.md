@@ -165,12 +165,13 @@ mix perceptron.export_weights --task letters --output docs/letters-weights.json
 ```
 
 Each file holds the weight matrices `B` (36 × 6) and `D` (6 × 10), padded with
-zeros where a task uses fewer inputs or outputs, and the test accuracy of the
-weights as written. Training assumes the linear weight scale unless given
-`--weight-scale log`, and `mix help perceptron.export_weights` lists the other
-options. After an export, `uv run scripts/bundle_weights.py` and
-`uv run scripts/pick_sample_digits.py` regenerate the twin's bundled weights and
-its sample digits.
+zeros where a task uses fewer inputs or outputs, and `test_accuracy`, the
+accuracy of the weights as written on examples held out of training. For MNIST
+those are the last 6,000 training images, on which the weights score 64.5%.
+Training assumes the linear weight scale unless given `--weight-scale log`, and
+`mix help perceptron.export_weights` lists the other options. After an export,
+`uv run scripts/bundle_weights.py` and `uv run scripts/pick_sample_digits.py`
+regenerate the twin's bundled weights and its sample digits.
 
 ## Tasks
 
@@ -232,7 +233,7 @@ the Elixir application from Ash resources.
 mix perceptron                      # 1200 mm board, 36-6-10 network, to svg/board.svg
 mix perceptron --size 1150 --file svg/small.svg
 mix perceptron --qr "https://example.com"
-mix perceptron.generate --preset xor
+mix perceptron.generate --preset xor    # 1000 mm board, 2-2-1 network
 mix perceptron --weight-scale log   # log weight scale, for a new build
 mix help perceptron                 # all options
 ```
@@ -297,8 +298,8 @@ entry points:
   with no dependencies
 
 The built package is committed in `js/dist/`, so it installs straight from
-GitHub with pnpm or yarn:
-`pnpm add github:benswift/perceptron_apparatus?path=js`.
+GitHub: `pnpm add github:ANUcybernetics/perceptron-apparatus` (npm takes the
+same address).
 
 ## Background
 

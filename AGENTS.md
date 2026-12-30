@@ -82,9 +82,9 @@ such as Astro). Subpath exports are `perceptron-apparatus/training` and
 
 ### Development
 
-`js/dist/` is committed to git so the package can be installed directly from
-GitHub (e.g. `pnpm add github:benswift/perceptron_apparatus?path=js`). The
-`?path=` syntax works with pnpm and yarn but not npm. Rebuild with
+`js/dist/` is committed to git and exported by the root `package.json`, so the
+package installs directly from GitHub
+(`pnpm add github:ANUcybernetics/perceptron-apparatus`). Rebuild with
 `cd js && pnpm build` and commit the updated `dist/` whenever the TS source
 changes.
 
