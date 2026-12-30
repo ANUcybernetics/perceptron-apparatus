@@ -116,7 +116,7 @@ engraved for one particular set of them.
 ## Training
 
 The training code lives in `PerceptronApparatus.MLP` (Elixir, on Nx and EXLA)
-and is mirrored without dependencies in `js/src/training/`. Four choices in it
+and is mirrored without dependencies in `js/src/training/`. Some choices in it
 exist only because the network will be worked by hand:
 
 - **Cross-entropy loss.** The apparatus only needs the largest output to be the
@@ -132,9 +132,9 @@ exist only because the network will be worked by hand:
   slot). On the log scale it is a random factor (log standard deviation 0.1).
 - **Fitting to the sliders.** A bias-free ReLU network gives the same answers if
   one hidden unit's incoming weights are multiplied by _k_ and its outgoing
-  weights divided by _k_. `fit_weights_to_apparatus/2` uses that freedom so that
-  each hidden slider just reaches the end of its range while it accumulates and
-  the largest output just reaches 5. Weights too small to set are zeroed.
+  weights divided by _k_. The training code uses that freedom so that each
+  hidden slider just reaches the end of its range while it accumulates and the
+  largest output just reaches 5. Weights too small to set are zeroed.
 
 `scripts/candidate_tasks.py` compares the recipes. Mean test accuracy at 6
 hidden units over five seeds, with the same network at 64 hidden units for
@@ -175,7 +175,7 @@ regenerate the twin's bundled weights and its sample digits.
 
 ## Tasks
 
-Three tasks ship with trained weights.
+Each of these tasks ships with trained weights.
 
 ### Handwritten digits
 
@@ -248,9 +248,10 @@ svg = PerceptronApparatus.Board.render(board)
 
 The SVG marks each path with the cut it needs. On the top plate, `top full` is a
 full-depth cut, `top slider` a full-depth routed channel, `top etch` a light
-v-cut and `top etch heavy` a heavier one. On the bottom plate, `bottom slider`
-is a partial-depth channel that holds the slider bases captive, and
-`bottom rotating` is the void for the rotating log ring.
+v-cut, `top etch heavy` a heavier one and `top etch indices` the engraved
+numbers. On the bottom plate, `bottom slider` is a partial-depth channel that
+holds the slider bases captive, and `bottom rotating` is the void for the
+rotating log ring.
 
 `docs/` has Typst sources for a poster and an instruction sheet. The poster
 reads a weights file directly, so it follows the weights when a task is
@@ -291,9 +292,9 @@ entry points:
 
 - `perceptron-apparatus`: SVG generation and the slider and log ring animation
   API
-- `perceptron-apparatus/widgets`: the animator, input widgets for the three
-  tasks (`MnistInputWidget`, `ZooInputWidget`, `LettersInputWidget`) and their
-  bundled weights
+- `perceptron-apparatus/widgets`: the animator, input widgets for the tasks
+  (`MnistInputWidget`, `ZooInputWidget`, `LettersInputWidget`) and their bundled
+  weights
 - `perceptron-apparatus/training`: `trainMnist()`, the training recipe above
   with no dependencies
 
