@@ -3,8 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20768557.svg)](https://doi.org/10.5281/zenodo.20768557)
 
 The Perceptron Apparatus is a 1.2 m plywood disc that runs a neural network by
-hand. You set its sliders, turn its slide rule, and read off the answer: an
-abacus for deep learning. This repository holds everything needed to make one
+hand. You set its sliders, turn its slide rule, and read off the answer. It is
+an abacus for deep learning. This repository holds everything needed to make one
 and to make it compute something: the fabrication files, the training code, the
 trained weights, a digital twin for the browser, and the measurements behind the
 design.
@@ -82,14 +82,14 @@ whole slot measures magnitude.[^sign]
     No apparatus has been built with the log scale, and the physical marker for
     a negative weight is not designed. A second bead colour would do it.
 
-There is a tidy rule behind the log scale. A slider that holds a sum must be
-linear, because addition is movement along it. A slider that only ever supplies
-a factor can be logarithmic, and it then carries the same scale as the slide
-rule it is read against.
+The log scale only suits some sliders. A slider that holds a sum must be linear,
+because addition is movement along it. A slider that only ever supplies a factor
+can be logarithmic, and it then carries the same scale as the slide rule it is
+read against.
 
-`scripts/slider_scale_sim.py` measures what the scale is worth. It sets every
-weight slider with a random position error and counts how often the network
-still gets the right answer. On the 10,000-image MNIST test set:
+`scripts/slider_scale_sim.py` measures how much the choice of scale matters. It
+sets every weight slider with a random position error and counts how often the
+network still gets the right answer. On the 10,000-image MNIST test set:
 
 | Weights and scale                            | No error | 1% of slot | 2% of slot | 5% of slot |
 | -------------------------------------------- | -------- | ---------- | ---------- | ---------- |
@@ -98,16 +98,16 @@ still gets the right answer. On the 10,000-image MNIST test set:
 | weights trained for the log scale, log scale | 67.4%    | 65.4%      | 61.2%      | 44.6%      |
 
 On a 110 mm slot, 2% is about 2 mm. The first row is the weights the apparatus
-was first shown with, which are at the `linear-weight-scale` tag. The second is
-what ships now, trained for the scale the apparatus has. The third was measured
-on weights exported with `--weight-scale log`, which are not kept in the
-repository.[^logweights]
+was first shown with, which are at the `linear-weight-scale` tag. The second row
+is the current weights, trained for the scale the apparatus has. The third was
+measured on weights exported with `--weight-scale log`, which are not kept in
+the repository.[^logweights]
 
 [^logweights]:
     They are in the history, at commit `66a1121`, when the log scale was briefly
     the only one.
 
-The linear scale loses most of its ground because it is fixed at -5 to 5 while
+The linear scale loses most of its accuracy because it is fixed at -5 to 5 while
 the largest weight in a layer is between 1.0 and 3.5 across the three tasks
 here. A linear scale that ended exactly at each layer's largest weight would
 score 55.0% at a 2% error with the current weights, but it would have to be
