@@ -37,7 +37,7 @@ case PerceptronApparatus.create_board(size, n_input, n_hidden, n_output, qr_data
 
     IO.puts("Generating SVG file...")
 
-    case PerceptronApparatus.Board.write_svg(board, filename) do
+    case PerceptronApparatus.write_svg(board, filename) do
       {:ok, _updated_board} ->
         IO.puts("")
         IO.puts("==================================================")

@@ -1,69 +1,49 @@
 # Designing a Perceptron Apparatus
 
 ```elixir
-Mix.install([
-  {:perceptron_apparatus, path: "~/Documents/edex/human-scale-ai/perceptron_apparatus"}
-])
+root = Path.join(__DIR__, "..")
 
-alias PerceptronApparatus, as: PA
-alias PerceptronApparatus.Rings
+Mix.install(
+  [
+    {:perceptron_apparatus, path: root},
+    {:kino, "~> 0.19"}
+  ],
+  lockfile: Path.join(root, "mix.lock")
+)
 ```
 
-## Build yourself an apparatus
+## Draw a board
 
-The new simplified interface automatically creates all required rings for a neural network:
+`create_board!` takes the board's diameter in millimetres, then the number of
+inputs, hidden units and outputs, and makes every ring that the network needs.
 
 ```elixir
-# Create a perceptron apparatus for a 25-5-10 neural network
-# Parameters: size, n_input, n_hidden, n_output
-{:ok, apparatus} = PA.Board.create(1200, 25, 5, 10)
+board = PerceptronApparatus.create_board!(1200.0, 36, 6, 10)
 
-apparatus
-|> PA.Board.render([:full, :etch])
-|> tap(fn data -> File.write!("svg/apparatus-v2.svg", data) end)
+board
+|> PerceptronApparatus.Board.render()
 |> Kino.HTML.new()
 ```
 
-This automatically creates the complete ring sequence:
-1. **Log ring** - logarithmic scale ruler
-2. **ReLU ring** - ReLU activation function ruler
-3. **Input azimuthal ring** - 25 input sliders (0-1 range)
-4. **Weight1 radial ring** - 5 groups × 25 sliders (log weight scale, 0.02 to 5)
-5. **Hidden azimuthal ring** - 5 hidden layer sliders (0-10 range)
-6. **Weight2 radial ring** - 10 groups × 5 sliders (log weight scale, 0.02 to 5)
-7. **Output azimuthal ring** - 10 output sliders (0-1 range)
+From the rim inwards, the rings are:
 
-### Alternative: Manual ring creation (if needed)
+1. the log ring, which is the slide rule
+2. ring A: 36 input sliders, from 0 to 1
+3. ring B: 6 groups of 36 weight sliders, from -5 to 5
+4. ring C: 6 hidden sliders, from -5 to 5
+5. ring D: 10 groups of 6 weight sliders, from -5 to 5
+6. ring E: 10 output sliders, from 0 to 5
 
-For custom configurations, you can still create rings manually:
+The weight rings can have a log scale instead:
 
 ```elixir
-# This is equivalent to the Board.create approach above, but manual
-log_ring = RuleRing.new(RuleRing.log_rule())
-relu_ring = RuleRing.new(RuleRing.relu_rule(10, 0.25))
-
-input_ring = AzimuthalRing.new(%{sliders: 25}, PA.Utils.new_rule(0, 1, 0.1, 0.5))
-w1_ring = RadialRing.new(%{groups: 5, sliders_per_group: 25}, PA.Utils.weight_rule())
-h1_ring = AzimuthalRing.new(%{sliders: 5}, PA.Utils.new_rule(0, 10, 1, 5))
-w2_ring = RadialRing.new(%{groups: 10, sliders_per_group: 5}, PA.Utils.weight_rule())
-output_ring = AzimuthalRing.new(%{sliders: 10}, PA.Utils.new_rule(0, 1, 0.1, 0.5))
-
-{:ok, apparatus} = PA.Board.create(1200, 25, 5, 10)
-# Then manually replace rings if needed...
+PerceptronApparatus.create_board!(1200.0, 36, 6, 10, nil, %{weight_scale: :log})
+|> PerceptronApparatus.Board.render()
+|> Kino.HTML.new()
 ```
 
-## HEEx testing
+## Save the SVG
 
 ```elixir
-import Phoenix.Component, only: [sigil_H: 2]
-
-test_component = fn assigns ->
-  ~H"""
-  <p>Hi <%= @name %>.</p>
-  """
-end
-
-test_component.(%{name: "Mum"})
-|> Phoenix.HTML.Safe.to_iodata()
-|> Enum.join()
+PerceptronApparatus.write_svg!(board, "board.svg")
 ```
