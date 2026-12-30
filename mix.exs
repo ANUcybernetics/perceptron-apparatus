@@ -41,6 +41,8 @@ defmodule PerceptronApparatus.MixProject do
       {:axon, "~> 0.8"},
       {:nx, "~> 1.0"},
       {:exla, "~> 1.0"},
+      # exla 1.0 does not compile with fine 0.2
+      {:fine, "~> 0.1.6", runtime: false},
       {:polaris, "~> 0.1"},
       {:scidata, "~> 0.1"},
       {:stb_image, "~> 1.0"},
