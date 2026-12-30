@@ -79,7 +79,7 @@ defmodule Mix.Tasks.Perceptron.Generate do
 
   @presets %{
     "mnist" => %{size: 1500.0, input: 784, hidden: 128, output: 10},
-    "xor" => %{size: 600.0, input: 2, hidden: 2, output: 1},
+    "xor" => %{size: 1000.0, input: 2, hidden: 2, output: 1},
     "language" => %{size: 1200.0, input: 50, hidden: 20, output: 10}
   }
 

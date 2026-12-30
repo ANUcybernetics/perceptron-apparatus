@@ -63,6 +63,8 @@ log scale, go from 67.4% to 65.4%.
   `ZooInputWidget`, `LettersInputWidget` and their weights. `scaleWeights` is
   replaced by `fitWeightsToApparatus`, and the `weightClamp` training option by
   `nonnegativeOutput` and `weightNoise`.
+- The `xor` preset of `mix perceptron.generate` makes a 1000 mm board. At 600 mm
+  the slots had no length.
 - On a board with the log scale, `setSlider` on a weight slider sets `data-sign`
   on the slider element.
 - `sampleDigits` now holds one digit for each class, chosen by
